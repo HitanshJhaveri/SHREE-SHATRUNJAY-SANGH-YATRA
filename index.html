@@ -521,16 +521,31 @@
       width: 100%;
       height: 100%;
     }
-    .flying-plane {
+    .flying-train-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .train-car {
       position: absolute;
       left: 0;
       top: 0;
-      width: 74px;
-      height: 74px;
-      margin-left: -37px;
-      margin-top: -37px;
       will-change: transform, opacity;
-      filter: drop-shadow(0 12px 18px rgba(19, 34, 56, 0.22));
+      opacity: 0;
+      filter: drop-shadow(0 8px 14px rgba(68, 114, 148, 0.24));
+    }
+    .train-car.is-engine {
+      width: 60px;
+      height: 28px;
+      margin-left: -30px;
+      margin-top: -14px;
+    }
+    .train-car.is-bogie {
+      width: 48px;
+      height: 24px;
+      margin-left: -24px;
+      margin-top: -12px;
     }
 
     /* ============================================================
@@ -1461,12 +1476,12 @@
       <svg class="flight-canvas-svg" viewBox="0 0 460 880" preserveAspectRatio="none">
         <defs>
           <linearGradient id="contrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#A68452" stop-opacity="0" />
-            <stop offset="55%" stop-color="#A68452" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#132238" stop-opacity="0.78" />
+            <stop offset="0%" stop-color="#9BC8E4" stop-opacity="0" />
+            <stop offset="50%" stop-color="#84B8D8" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#A68452" stop-opacity="0.72" />
           </linearGradient>
         </defs>
-        <path id="flightContrail" d="M -40 860 Q 190 480 510 -30" fill="none" stroke="url(#contrailGrad)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" />
+        <path id="flightContrail" d="M -55 910 Q 190 475 535 -55" fill="none" stroke="url(#contrailGrad)" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round" />
       </svg>
 
       <div class="flight-sky-label">
@@ -1474,14 +1489,228 @@
         <div class="flight-sky-title">Departing for Palitana</div>
       </div>
 
-      <!-- Sculpted Antique-Brass & Indigo Aircraft Gliding Bottom-Left -> Top-Right -->
-      <div class="flying-plane" id="flyingPlane">
-        <svg viewBox="0 0 64 64" width="74" height="74" fill="none">
-          <!-- Oriented pointing right (0deg) so tangent rotation steers smoothly -->
-          <path d="M58 32c0-2.2-3.2-4-8.5-4.3L36 27 21 8h-5.5l8.2 19-11.2.4L8 21.5H4.5L7.6 32 4.5 42.5H8l4.5-5.9 11.2.4-8.2 19H21l15-19 13.5-.7C54.8 36 58 34.2 58 32z" fill="#132238" stroke="#A68452" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M36 27L21 8h-3.2l11.2 19.2L36 27z" fill="#A68452" opacity="0.45" />
-          <path d="M49 32c0-.7-2.2-1.2-5-1.2h-22v2.4h22c2.8 0 5-.5 5-1.2z" fill="#F4ECE0" opacity="0.7" />
-        </svg>
+      <!-- Light-Blue Heritage Express Train (1 Locomotive + 7 Bogies) Gliding Bottom-Left -> Top-Right -->
+      <div class="flying-train-layer" id="flyingTrain">
+        <!-- Lead Locomotive (Car 0) -->
+        <div class="train-car is-engine" data-car="0">
+          <svg viewBox="0 0 64 30" width="60" height="28" fill="none">
+            <!-- Pantograph on roof -->
+            <path d="M16 7 L21 2.2 L29 2.2 L25 7" stroke="#A68452" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="18.5" y1="2.2" x2="31.5" y2="2.2" stroke="#A68452" stroke-width="1.3" stroke-linecap="round" />
+            <!-- Rear coupler -->
+            <rect x="0" y="18.5" width="3" height="2.6" rx="1" fill="#5D89A8" />
+            <!-- Aerodynamic light-blue locomotive shell -->
+            <path d="M3 9.5 C3 7.8 4.4 6.8 6.4 6.8 L44.5 6.8 C49.5 6.8 54.8 9.2 58.6 13.8 L60.8 16.6 C61.7 17.8 61.8 19.6 61.2 21.2 C60.6 22.4 59.3 23.2 57.6 23.2 L5.2 23.2 C3.9 23.2 3 22.2 3 20.8 Z" fill="#94C4E2" stroke="#5385A8" stroke-width="1.15" stroke-linejoin="round" />
+            <!-- Pale ice-blue upper highlight -->
+            <path d="M5.5 7.7 L44.2 7.7 C48.2 7.7 52.2 9.4 55.4 12.2 L5.5 12.2 Z" fill="#CFE7F7" opacity="0.85" />
+            <!-- Cab sloped windshield -->
+            <path d="M44.5 9.8 L51.4 9.8 C53.8 10.6 55.8 12.2 57.4 14.5 L44.5 14.5 Z" fill="#FBF6EC" stroke="#5A8BAC" stroke-width="0.75" stroke-linejoin="round" />
+            <!-- Side crew & engine louver windows -->
+            <rect x="34.5" y="10.2" width="7.2" height="4.4" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="10" y="11" width="6.5" height="3.6" rx="0.9" fill="#DCEFF9" stroke="#6E9AB8" stroke-width="0.6" />
+            <rect x="19" y="11" width="6.5" height="3.6" rx="0.9" fill="#DCEFF9" stroke="#6E9AB8" stroke-width="0.6" />
+            <rect x="27.5" y="11" width="4.5" height="3.6" rx="0.9" fill="#DCEFF9" stroke="#6E9AB8" stroke-width="0.6" />
+            <!-- Soft brass heritage waist stripe -->
+            <path d="M3.8 17.2 L59.6 17.2 L60.4 19 L3.8 19 Z" fill="#DEC392" />
+            <!-- Warm glowing headlight -->
+            <circle cx="58.6" cy="19.6" r="1.8" fill="#FFF7DF" stroke="#C59D5F" stroke-width="0.6" />
+            <!-- Undercarriage & wheels -->
+            <rect x="7" y="23.2" width="47" height="2" rx="1" fill="#5D89A8" />
+            <circle cx="13" cy="25.6" r="2.2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.65" />
+            <circle cx="19.5" cy="25.6" r="2.2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.65" />
+            <circle cx="42" cy="25.6" r="2.2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.65" />
+            <circle cx="48.5" cy="25.6" r="2.2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.65" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="1">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="2">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="3">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="4">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="5">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="6">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
+        <div class="train-car is-bogie" data-car="7">
+          <svg viewBox="0 0 52 26" width="48" height="24" fill="none">
+            <!-- Coupler stub -->
+            <rect x="49" y="16" width="3" height="2.4" rx="1" fill="#5D89A8" />
+            <rect x="0" y="16" width="2.5" height="2.4" rx="1" fill="#5D89A8" />
+            <!-- Coach roof highlight -->
+            <path d="M4 5.5 C4 3.8 5.5 3 7.5 3 L44.5 3 C46.5 3 48 3.8 48 5.5 L48 7.5 L4 7.5 Z" fill="#D8EEF9" />
+            <!-- Main light-blue coach body -->
+            <rect x="2.5" y="5.5" width="47" height="15.5" rx="3" fill="#9BC8E4" stroke="#5A8BAC" stroke-width="1.1" />
+            <!-- Upper sky-blue sheen -->
+            <rect x="3.5" y="6.3" width="45" height="4.2" rx="1.8" fill="#C7E4F6" opacity="0.8" />
+            <!-- Soft brass heritage stripe -->
+            <rect x="3.2" y="15.2" width="45.6" height="1.7" fill="#DEC392" />
+            <!-- 5 warm lit passenger windows -->
+            <rect x="6.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="14.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="22.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="30.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <rect x="38.2" y="9.2" width="5.8" height="4.6" rx="1.1" fill="#FBF6EC" stroke="#6E9AB8" stroke-width="0.65" />
+            <!-- Undercarriage & wheels -->
+            <rect x="6" y="21" width="40" height="1.8" rx="0.9" fill="#5D89A8" />
+            <circle cx="11.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="17" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="35" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+            <circle cx="40.5" cy="23.2" r="2" fill="#4E7896" stroke="#D8EEF9" stroke-width="0.6" />
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -1507,9 +1736,17 @@
             <path id="routeProgressPath" d="M 22 25 Q 190 4 358 25" fill="none" stroke="#A68452" stroke-width="1.8" stroke-linecap="round" />
             <!-- Waypoints injected by JS -->
             <g id="routeWaypoints"></g>
-            <!-- Tangent-tilting antique-brass airplane -->
-            <g id="trackerPlane" transform="translate(22,25)">
-              <path d="M9 0c0-.7-1-1.3-2.6-1.4L2.2-1.6-2.4-7.5h-1.8l2.6 5.9-3.4.1-1.5-1.9h-1.1l1 3.4-1 3.4h1.1l1.5-1.9 3.4.1-2.6 5.9h1.8l4.6-5.9 4.2-.2C8 1.3 9 .7 9 0z" fill="#A68452" stroke="#132238" stroke-width="0.45" />
+            <!-- Light-blue train marker that follows the route tangent -->
+            <g id="trackerTrain" transform="translate(22,25)">
+              <path d="M-17 0H15" stroke="#5385A8" />
+              <g fill="#BCE7FA" stroke="#5385A8" stroke-width="0.7">
+                <rect x="-18" y="-4.5" width="8" height="7" rx="1.4" />
+                <rect x="-8.5" y="-4.5" width="8" height="7" rx="1.4" />
+                <rect x="1" y="-4.5" width="8" height="7" rx="1.4" />
+                <path d="M10.5 2.5v-7h4.5c1.5 0 3.4 2 4.5 4v3z" />
+              </g>
+              <path d="M-16 -2h4m5.5 0h4m5.5 0h4m6 0h3" stroke="#5385A8" stroke-width="1.2" />
+              <path d="M-16 3h4m5.5 0h4m5.5 0h4m5.5 0h4" stroke="#447894" stroke-width="1.4" stroke-linecap="round" />
             </g>
           </svg>
         </div>
@@ -2368,7 +2605,7 @@
       }
 
       /* ============================================================
-         4. CURVED FLIGHT ROUTE TRACKER (7 WAYPOINTS + TANGENT PLANE)
+         4. CURVED ROUTE TRACKER (7 WAYPOINTS + TRAIN MARKER)
          ============================================================ */
       const WAYPOINTS = [
         { label: "BDTS", stopIdx: 0, t: 0.00 },
@@ -2382,7 +2619,7 @@
 
       const progressPath = document.getElementById('routeProgressPath');
       const waypointsGroup = document.getElementById('routeWaypoints');
-      const trackerPlane = document.getElementById('trackerPlane');
+      const trackerTrain = document.getElementById('trackerTrain');
       const totalPathLen = progressPath.getTotalLength();
 
       progressPath.style.strokeDasharray = `${totalPathLen}`;
@@ -2427,10 +2664,10 @@
         });
       }
 
-      let currentPlaneT = 0;
-      let planeAnimRaf = null;
+      let currentTrainT = 0;
+      let trainAnimRaf = null;
 
-      function setPlaneOnArc(t) {
+      function setTrainOnArc(t) {
         const clamped = Math.max(0, Math.min(1, t));
         const len = clamped * totalPathLen;
         const pt = progressPath.getPointAtLength(len);
@@ -2438,28 +2675,28 @@
         const ptBehind = progressPath.getPointAtLength(Math.max(0, len - 2));
         const angle = Math.atan2(ptAhead.y - ptBehind.y, ptAhead.x - ptBehind.x) * (180 / Math.PI);
 
-        trackerPlane.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)})`);
+        trackerTrain.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)})`);
         progressPath.style.strokeDashoffset = `${(totalPathLen * (1 - clamped)).toFixed(2)}`;
       }
 
-      function animateTrackerPlaneTo(targetT) {
-        if (planeAnimRaf) cancelAnimationFrame(planeAnimRaf);
-        const startT = currentPlaneT;
+      function animateTrackerTrainTo(targetT) {
+        if (trainAnimRaf) cancelAnimationFrame(trainAnimRaf);
+        const startT = currentTrainT;
         const startTime = performance.now();
         const dur = 760;
 
         function tick(now) {
           const p = Math.min(1, (now - startTime) / dur);
           const eased = 1 - Math.pow(1 - p, 3);
-          currentPlaneT = startT + (targetT - startT) * eased;
-          setPlaneOnArc(currentPlaneT);
+          currentTrainT = startT + (targetT - startT) * eased;
+          setTrainOnArc(currentTrainT);
           if (p < 1) {
-            planeAnimRaf = requestAnimationFrame(tick);
+            trainAnimRaf = requestAnimationFrame(tick);
           } else {
-            planeAnimRaf = null;
+            trainAnimRaf = null;
           }
         }
-        planeAnimRaf = requestAnimationFrame(tick);
+        trainAnimRaf = requestAnimationFrame(tick);
       }
 
       /* ============================================================
@@ -2526,7 +2763,7 @@
         nextIconRestart.style.display = isLast ? 'block' : 'none';
         nextBtn.setAttribute('aria-label', isLast ? 'Board flight again' : 'Next stop');
 
-        // Update waypoints & animate curved tracker plane
+        // Update waypoints & animate train marker
         const activeWp = stop.waypointIndex;
         WAYPOINTS.forEach((wp, i) => {
           const dot = document.getElementById(`wpDot_${i}`);
@@ -2539,7 +2776,7 @@
           }
           lbl.classList.toggle('is-active', i === activeWp);
         });
-        animateTrackerPlaneTo(WAYPOINTS[activeWp].t);
+        animateTrackerTrainTo(WAYPOINTS[activeWp].t);
         setTimeout(updateAllScrollCues, 80);
       }
 
@@ -2549,7 +2786,7 @@
          ============================================================ */
       const doorStage = document.getElementById('doorStage');
       const flightOverlay = document.getElementById('flightOverlay');
-      const flyingPlane = document.getElementById('flyingPlane');
+      const trainCars = Array.from(document.querySelectorAll('#flyingTrain .train-car'));
       const flightContrail = document.getElementById('flightContrail');
       const journeyStage = document.getElementById('journeyStage');
       const appShell = document.getElementById('appShell');
@@ -2557,51 +2794,96 @@
       let isBoarding = false;
       let glideRaf = null;
 
-      function runDiagonalFlightGlide(onRevealCarousel, onComplete) {
+      function runDiagonalTrainGlide(onRevealCarousel, onComplete) {
         if (glideRaf) cancelAnimationFrame(glideRaf);
         const rect = appShell.getBoundingClientRect();
         const W = rect.width;
         const H = rect.height;
 
-        // Smooth quadratic Bezier from Bottom-Left (-12% W, 108% H) to Top-Right (112% W, -10% H)
-        const p0 = { x: -0.12 * W, y: 1.08 * H };
-        const p1 = { x: 0.42 * W,  y: 0.56 * H };
-        const p2 = { x: 1.12 * W,  y: -0.10 * H };
+        // Smooth quadratic Bezier from Bottom-Left to Top-Right
+        const p0 = { x: -0.14 * W, y: 1.06 * H };
+        const p1 = { x: 0.41 * W,  y: 0.54 * H };
+        const p2 = { x: 1.18 * W,  y: -0.14 * H };
+
+        // Pre-sample arc length for pixel-accurate coupler spacing across all 8 cars
+        const SAMPLES = 220;
+        const pts = [];
+        let totalLen = 0;
+        for (let i = 0; i <= SAMPLES; i++) {
+          const u = i / SAMPLES;
+          const omt = 1 - u;
+          const x = omt * omt * p0.x + 2 * omt * u * p1.x + u * u * p2.x;
+          const y = omt * omt * p0.y + 2 * omt * u * p1.y + u * u * p2.y;
+          const dx = 2 * omt * (p1.x - p0.x) + 2 * u * (p2.x - p1.x);
+          const dy = 2 * omt * (p1.y - p0.y) + 2 * u * (p2.y - p1.y);
+          const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          if (i > 0) {
+            totalLen += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y);
+          }
+          pts.push({ x, y, angle, len: totalLen });
+        }
+
+        function sampleAtDist(d) {
+          if (d <= 0) return pts[0];
+          if (d >= totalLen) return pts[pts.length - 1];
+          let lo = 0, hi = pts.length - 1;
+          while (lo < hi - 1) {
+            const mid = (lo + hi) >> 1;
+            if (pts[mid].len <= d) lo = mid; else hi = mid;
+          }
+          const a = pts[lo], b = pts[hi];
+          const span = b.len - a.len || 1;
+          const f = (d - a.len) / span;
+          return {
+            x: a.x + (b.x - a.x) * f,
+            y: a.y + (b.y - a.y) * f,
+            angle: a.angle + (b.angle - a.angle) * f
+          };
+        }
+
+        // Exact center-to-center spacing behind locomotive (1 engine + 7 bogies)
+        const carOffsets = [0, 56, 106, 156, 206, 256, 306, 356];
+        const trainTailOffset = carOffsets[carOffsets.length - 1];
 
         const contrailLen = flightContrail.getTotalLength();
         flightContrail.style.strokeDasharray = `${contrailLen}`;
         flightContrail.style.strokeDashoffset = `${contrailLen}`;
 
-        const duration = 1750;
+        const duration = 2200;
         const startTime = performance.now();
         let revealed = false;
 
-        function easeInOutCubic(t) {
-          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        function easeInOutSine(t) {
+          return -(Math.cos(Math.PI * t) - 1) / 2;
         }
 
         function step(now) {
           const raw = Math.min(1, (now - startTime) / duration);
-          const t = easeInOutCubic(raw);
+          const t = easeInOutSine(raw);
 
-          // Position on quadratic Bezier
-          const omt = 1 - t;
-          const x = omt * omt * p0.x + 2 * omt * t * p1.x + t * t * p2.x;
-          const y = omt * omt * p0.y + 2 * omt * t * p1.y + t * t * p2.y;
+          // Lead engine travels from 0 to totalLen + trainTailOffset so every bogie enters & exits smoothly
+          const headDist = t * (totalLen + trainTailOffset);
 
-          // Derivative (tangent vector) for authentic nose pitch
-          const dx = 2 * omt * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-          const dy = 2 * omt * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-          const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+          trainCars.forEach((carEl, idx) => {
+            const d = headDist - carOffsets[idx];
+            if (d < -36 || d > totalLen + 36) {
+              carEl.style.opacity = '0';
+              return;
+            }
+            const clamped = Math.max(0, Math.min(totalLen, d));
+            const pt = sampleAtDist(clamped);
+            let opacity = 1;
+            if (d < 45) opacity = Math.max(0, (d + 36) / 81);
+            else if (d > totalLen - 45) opacity = Math.max(0, (totalLen + 36 - d) / 81);
+            carEl.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) rotate(${pt.angle.toFixed(2)}deg)`;
+            carEl.style.opacity = opacity.toFixed(3);
+          });
 
-          const scale = 0.85 + Math.sin(t * Math.PI) * 0.25;
-          flyingPlane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-          flyingPlane.style.opacity = raw < 0.08 ? String(raw / 0.08) : (raw > 0.90 ? String((1 - raw) / 0.10) : '1');
+          const headProgress = Math.min(1, headDist / totalLen);
+          flightContrail.style.strokeDashoffset = `${(contrailLen * (1 - headProgress)).toFixed(1)}`;
 
-          flightContrail.style.strokeDashoffset = `${(contrailLen * (1 - t)).toFixed(1)}`;
-
-          // Start dissolving cleanly into the carousel at 76% (zero dead pause!)
-          if (!revealed && raw >= 0.76) {
+          // Start dissolving cleanly into the carousel at 78% (zero dead pause!)
+          if (!revealed && raw >= 0.78) {
             revealed = true;
             onRevealCarousel();
           }
@@ -2610,6 +2892,7 @@
             glideRaf = requestAnimationFrame(step);
           } else {
             glideRaf = null;
+            trainCars.forEach((carEl) => { carEl.style.opacity = '0'; });
             onComplete();
           }
         }
@@ -2670,11 +2953,11 @@
           doorStage.classList.add('is-opening');
         }, 480);
 
-        // 4. Crossfade into sky overlay & glide airplane bottom-left -> top-right
+        // 4. Crossfade into sky overlay & move the train bottom-left -> top-right
         setTimeout(() => {
           flightOverlay.classList.add('is-active');
           doorStage.classList.add('is-exiting');
-          runDiagonalFlightGlide(
+          runDiagonalTrainGlide(
             () => {
               journeyStage.classList.add('is-visible');
               goToStop(0, true);
@@ -2874,7 +3157,7 @@
       renderCards();
       bindScrollCues();
       buildWaypoints();
-      setPlaneOnArc(0);
+      setTrainOnArc(0);
       initPetals();
     })();
   </script>
